@@ -23,13 +23,14 @@ export const protect = catchAsync(
       process.env.ACCESS_TOKEN_SECRET!
     );
 
+ 
+
     const user: IUser = await User.findById(decodedToken?._id).select(
       "-password -createdAt -updatedAt"
     );
 
-    if (!user) {
-      throw new ApiError("Invalid Access Token or User does not exist", 401);
-    }
+       console.log(user)
+
 
     req.user = user;
     next();
